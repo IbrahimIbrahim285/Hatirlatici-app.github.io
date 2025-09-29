@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Erinnerungs-App</title>
+  <style> body { font-family: Arial, sans-serif; padding: 20px; } </style>
+</head>
+<body>
+  <h1>Erinnerungs-App</h1>
+  <input id="remInput" type="text" placeholder="Erinnerung eingeben" />
+  <button onclick="add()">Hinzufügen</button>
+  <div id="list"></div>
+
+  <script>
+    let arr = JSON.parse(localStorage.getItem("erinnerungen")) || [];
+    function render() {
+      const container = document.getElementById("list");
+      container.innerHTML = "";
+      arr.forEach((text, i) => {
+        container.innerHTML += `<div>${text} <button onclick="del(${i})">Löschen</button></div>`;
+      });
+    }
+    function add() {
+      const inp = document.getElementById("remInput");
+      if (inp.value.trim() !== "") {
+        arr.push(inp.value.trim());
+        localStorage.setItem("erinnerungen", JSON.stringify(arr));
+        inp.value = "";
+        render();
+      }
+    }
+    function del(i) {
+      arr.splice(i, 1);
+      localStorage.setItem("erinnerungen", JSON.stringify(arr));
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
